@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PokeVault | Cards and collectibles</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">◓ PokeVault</a>
+  <button id="burger" class="icon" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#shop" data-q="Trading Cards">Pokémon cards</a>
+    <a href="#shop" data-q="merch">Merchandise</a>
+    <a href="#shop" data-q="Accessories">Accessories</a>
+    <a href="#explore">Explore cards</a>
+    <a href="#shop" data-new>New arrivals</a>
+    <a href="#wishlist">Wishlist</a>
+    <a href="#about">About us</a>
+  </nav>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search Pikachu, booster…" aria-label="Search products" autocomplete="off">
+    <div id="suggest"></div>
+  </div>
+  <button class="icon" id="theme" aria-label="Toggle dark mode">◐</button>
+  <button class="icon" id="wishBtn" aria-label="Wishlist">♡<b id="wishN">0</b></button>
+  <button class="icon" id="cartBtn" aria-label="Cart">🛒<b id="cartN">0</b></button>
+  <button class="icon" id="login" aria-label="Sign in">👤</button>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div>
+    <h1>Discover. Collect. Become a Champion.</h1>
+    <p>Singles, sealed boxes and merch for collectors who check every corner and edge.</p>
+    <a class="btn" href="#shop" data-q="">Explore collection</a>
+    <a class="btn ghost" href="#shop" data-q="merch">Shop merchandise</a>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true">
+    <div class="holo" style="--h:200"><img src="https://assets.tcgdex.net/en/base/base1/2/high.webp" alt=""></div>
+    <div class="holo" style="--h:45"><img src="https://assets.tcgdex.net/en/base/base1/58/high.webp" alt=""></div>
+    <div class="holo" style="--h:10"><img src="https://assets.tcgdex.net/en/base/base1/4/high.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Browse the vault</h2>
+  <div id="cats" class="cats"></div>
+</section>
+
+<section class="offer reveal">
+  <div><h2>Holiday clear-out</h2><p>Up to 30% off selected sealed products and plush.</p></div>
+  <a class="btn" href="#shop" data-sale>See the deals</a>
+</section>
+
+<section id="shop">
+  <h2>Shop collectibles</h2>
+  <div class="chips"><button data-q="">Everything</button><button data-q="Trading Cards">Cards</button><button data-q="sealed">Sealed</button><button data-q="merch">All merch</button><button data-q="Figures">Figures</button><button data-q="Plush">Plush</button><button data-q="Clothing">Clothing</button><button data-q="Accessories">Accessories</button></div>
+  <div class="filters">
+    <select id="cat" aria-label="Category"><option value="">All categories</option><option>Trading Cards</option><option>Booster Packs</option><option>Figures</option><option>Plush Toys</option><option>Clothing</option><option>Accessories</option></select>
+    <select id="rarity" aria-label="Rarity"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Double Rare</option><option>Ultra Rare</option><option>Special Illustration Rare</option><option>Secret Rare</option></select>
+    <select id="price" aria-label="Price"><option value="">Any price</option><option value="0-10">Under $10</option><option value="10-25">$10–$25</option><option value="25-50">$25–$50</option><option value="50-100">$50–$100</option><option value="100-99999">Above $100</option></select>
+    <select id="sort" aria-label="Sort"><option value="sold">Best selling</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest arrivals</option><option value="rate">Highest rated</option><option value="az">A to Z</option></select>
+    <label><input type="checkbox" id="stock"> In stock</label>
+    <label><input type="checkbox" id="sale"> On sale</label>
+    <label><input type="checkbox" id="top"> Rated 4.8+</label>
+    <label><input type="checkbox" id="fresh"> New</label>
+    <button id="reset" class="link">Reset filters</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="explore">
+  <h2>Explore real cards</h2>
+  <p class="note">Card scans from TCGdex (needs internet). Prices added here are demo prices.</p>
+  <form id="find" class="chips"><input id="mon" placeholder="Any Pokémon name" aria-label="Pokémon name"><button class="btn">Find cards</button></form>
+  <div class="chips" id="mons"></div>
+  <p id="xmsg" class="note" role="status"></p>
+  <div id="xgrid" class="grid"></div>
+  <button id="more" class="btn" hidden>Show more cards</button>
+</section>
+
+<section id="wishlist" class="reveal">
+  <h2>♥ Your wishlist</h2>
+  <button id="addAll" class="btn">Add all to cart</button>
+  <div id="wishGrid" class="grid"></div>
+</section>
+
+<section id="recentBox" class="reveal" hidden>
+  <h2>Recently viewed</h2>
+  <div id="recent" class="grid"></div>
+</section>
+
+<section class="reveal">
+  <h2>From collectors</h2>
+  <p class="note">Sample reviews for this demo.</p>
+  <div class="grid">
+    <blockquote>★★★★★<p>The card arrived sleeved and exactly as described.</p>Asha R.</blockquote>
+    <blockquote>★★★★★<p>Booster box was sealed and well padded.</p>Daniel K.</blockquote>
+    <blockquote>★★★★☆<p>The plush is soft and bigger than I expected.</p>Mina T.</blockquote>
+  </div>
+</section>
+
+<section class="news reveal">
+  <h2>Hear about restocks</h2>
+  <form id="news" novalidate>
+    <input id="email" type="email" placeholder="you@example.com" aria-label="Email">
+    <button class="btn">Subscribe</button>
+  </form>
+  <p id="msg" role="status"></p>
+</section>
+</main>
+
+<footer id="about">
+  <div><h3>◓ PokeVault</h3><p>An unofficial demo store for collectors. Not affiliated with Nintendo or The Pokémon Company.</p></div>
+  <div><h3>Explore</h3><a href="#home">Home</a><a href="#shop">Shop</a></div>
+  <div><h3>FAQ</h3><details><summary>Is checkout real?</summary>No, it is a demo.</details><details><summary>What is Near Mint?</summary>Minimal wear visible on close inspection.</details></div>
+  <div><h3>Support</h3><p>support@example.com<br>+000 000 0000</p><p aria-label="Social media">📷 💬 ▶️ (demo placeholders)</p></div>
+  <small>© 2026 PokeVault</small>
+</footer>
+
+<div id="tray" hidden><span>Your picks</span><div id="picked"></div><strong id="trayTotal"></strong><button id="viewCart" class="btn">View cart</button></div>
+<button id="up" class="icon" aria-label="Back to top">↑</button>
+<dialog id="modal"></dialog>
+<dialog id="drawer"></dialog>
+<div id="toasts" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

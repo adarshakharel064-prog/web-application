@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Section Layout</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #111827;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Background changes when hovering over sections */
+
+        body:has(.box1:hover) {
+            background-color: #2563eb;
+        }
+
+        body:has(.box2:hover) {
+            background-color: #16a34a;
+        }
+
+        body:has(.box3:hover) {
+            background-color: #9333ea;
+        }
+
+        body:has(.box4:hover) {
+            background-color: #ea580c;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            width: 90%;
+            height: 85vh;
+        }
+
+        .box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .box1 {
+            background-color: #2563eb;
+        }
+
+        .box2 {
+            background-color: #16a34a;
+        }
+
+        .box3 {
+            background-color: #9333ea;
+        }
+
+        .box4 {
+            background-color: #ea580c;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="box box1">
+            Section 1
+        </div>
+
+        <div class="box box2">
+            Section 2
+        </div>
+
+        <div class="box box3">
+            Section 3
+        </div>
+
+        <div class="box box4">
+            Section 4
+        </div>
+
+    </div>
+
+</body>
+</html>
